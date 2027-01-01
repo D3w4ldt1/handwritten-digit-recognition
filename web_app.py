@@ -15,6 +15,9 @@ st.set_page_config(
 st.title("Handwritten Digit Recognition")
 st.write("Draw a digit from 0 to 9 below.")
 
+if "canvas_key" not in st.session_state:
+    st.session_state.canvas_key = 0
+
 # Drawing canvas
 canvas_result = st_canvas(
     fill_color="black",
@@ -24,9 +27,13 @@ canvas_result = st_canvas(
     width=280,
     height=280,
     drawing_mode="freedraw",
-    key="canvas",
+    key=f"canvas_{st.session_state.canvas_key}",
     return_image_data=True,
 )
+
+if st.button("Clear"):
+    st.session_state.canvas_key += 1
+    st.rerun()
 
 
 # Load the trained neural network
