@@ -33,6 +33,7 @@ canvas_result = st_canvas(
 
 if st.button("Clear"):
     st.session_state.canvas_key += 1
+    st.session_state.prediction = None
     st.rerun()
 
 
